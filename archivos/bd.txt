@@ -1,0 +1,38 @@
+     <?php
+         try{
+         if(isset($_POST['guardar'])){
+             $nombre=$_POST['nombre'];
+             $descripcion=$_POST['descripcion'];
+             $precio=$_POST['precio'];
+             $cantidad=$_POST['cantidad'];
+             $tipo=$_POST['tipo'];
+             $sql="insert into producto(nombre, descripcion, precio, cantidad, tipo)
+             values ('".$nombre."', '".$descripcion."', $precio, $cantidad, '".$tipo."')";
+             $stmt=$conexion->query($sql);
+             echo "<script> alert ('Producto insertado'); </script>";
+            
+         }
+         catch(PDOException $e){
+             echo "Error:".$e->getMessage();
+         }
+    ?>
+//CREAR XML
+             $stmt = $conexion->query("SELECT * FROM producto");
+                     $archivoXML=fopen("productos.xml","w") or die ("Error de archivo");
+                     $encabezado="<?xml version='1.0' encoding='UTF-8'?>";
+                     $raiz="<productos>";
+                     $finRaiz="</productos>";
+                     $contenido="";
+                     while($fila = $stmt->fetch(PDO::FETCH_ASSOC)){
+                           $contenido=$contenido."<producto>".
+                              "<id>".$fila['id']."</id>".
+                              "<nombre>".$fila['nombre']."</nombre>".
+                              "<descripcion>".$fila['descripcion']."</descripcion>".
+                              "<precio>".$fila['precio']."</precio>".
+                              "<cantidad>".$fila['cantidad']."</cantidad>".
+                              "<tipo>".$fila['tipo']."</tipo>".
+                          "</producto>";
+                     }
+                    fwrite($archivoXML,$encabezado.$raiz.$contenido.$finRaiz);
+                    echo "Archivo XML creado";
+          }

@@ -1,39 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <title>Firma Digital</title>
 </head>
-
 <body>
-
     <h1>Firma Digital RSA</h1>
-
     <p>Seleccione un archivo para firmar o verificar:</p>
-
-    <!-- enctype permite enviar archivos a Flask -->
     <form method="POST" enctype="multipart/form-data">
-
         <input type="file" name="archivo" required>
-
         <br><br>
-
         <button
             type="submit"
             name="accion"
             value="firmar">
             Firmar documento
         </button>
-
         <button
             type="submit"
             name="accion"
             value="verificar">
             Verificar firma
         </button>
-
     </form>
 
     <br>

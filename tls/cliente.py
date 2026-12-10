@@ -1,7 +1,7 @@
 import socket
 
-HOST = '192.168.6.4'
-PUERTO = 6000
+HOST = '127.0.0.1'
+PUERTO = 8080
 
 def main():
     mensaje = input("Ingrese un mensaje para el servidor: ")

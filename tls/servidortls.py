@@ -21,3 +21,7 @@ with socket.socket() as servidor:
             with cliente:
                 datos = cliente.recv(1024).decode('utf-8').strip()
                 print(" Mensaje recibido del cliente:", datos)
+
+
+
+                
